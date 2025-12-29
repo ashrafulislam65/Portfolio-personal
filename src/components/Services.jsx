@@ -1,38 +1,36 @@
 
 export default function Services() {
     return (
-        <section className="py-24 lg:py-32 text-center">
+        <section className="py-24 lg:py-32 text-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-3xl font-bold text-gray-900 dark:text-white">Awesome Service</h2>
-            <p className="mt-4 max-w-2xl mx-auto text-gray-600 dark:text-gray-400">Obviously I'm a Web Designer. Experienced with all stages of the development cycle for dynamic web projects.</p>
+            <p className="mt-4 max-w-2xl mx-auto text-gray-600 dark:text-gray-400">I provide comprehensive web solutions, from backend architecture to frontend interactivity.</p>
             <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
                 <div className="p-8 bg-background-light dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700/50 rounded-lg shadow-md hover:shadow-xl transition-shadow">
                     <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 mb-6">
-                        <span className="material-icons-outlined text-primary">desktop_windows</span>
+                        <span className="material-icons-outlined text-primary">code</span>
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Web Development</h3>
-                    <p className="mt-2 text-gray-600 dark:text-gray-400">With lots of unique blocks, you can easily build a page without coding.</p>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Fullstack Development</h3>
+                    <p className="mt-2 text-gray-600 dark:text-gray-400">Building end-to-end web applications using MongoDB, Express, React, and Node.js.</p>
                     <a className="mt-4 inline-flex items-center text-primary font-medium" href="#">
                         Read more <span className="material-icons-outlined text-base ml-1">arrow_forward</span>
                     </a>
                 </div>
                 <div className="p-8 bg-background-light dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700/50 rounded-lg shadow-md hover:shadow-xl transition-shadow">
                     <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 mb-6">
-                        <span className="material-icons-outlined text-primary">edit</span>
+                        <span className="material-icons-outlined text-primary">api</span>
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Design & Planning</h3>
-                    <p className="mt-2 text-gray-600 dark:text-gray-400">With lots of unique blocks, you can easily build a page without coding.</p>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">API Design & Integration</h3>
+                    <p className="mt-2 text-gray-600 dark:text-gray-400">Designing RESTful APIs and integrating third-party services for seamless data flow.</p>
                     <a className="mt-4 inline-flex items-center text-primary font-medium" href="#">
                         Read more <span className="material-icons-outlined text-base ml-1">arrow_forward</span>
                     </a>
                 </div>
                 <div className="p-8 bg-background-light dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700/50 rounded-lg shadow-md hover:shadow-xl transition-shadow">
                     <div className="flex items-center justify-center h-12 w-12 rounded-full bg-primary/10 mb-6">
-                        <svg className="h-6 w-6 text-primary" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M13 10V3L4 14h7v7l9-11h-7z" strokeLinecap="round" strokeLinejoin="round"></path>
-                        </svg>
+                        <span className="material-icons-outlined text-primary">storage</span>
                     </div>
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Adobe Photoshop</h3>
-                    <p className="mt-2 text-gray-600 dark:text-gray-400">With lots of unique blocks, you can easily build a page without coding.</p>
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Database Architecture</h3>
+                    <p className="mt-2 text-gray-600 dark:text-gray-400">Optimizing database schemas and queries for performance and scalability using MongoDB.</p>
                     <a className="mt-4 inline-flex items-center text-primary font-medium" href="#">
                         Read more <span className="material-icons-outlined text-base ml-1">arrow_forward</span>
                     </a>

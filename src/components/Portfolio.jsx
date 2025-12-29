@@ -3,7 +3,7 @@ export default function Portfolio() {
     return (
         <section className="bg-background-light dark:bg-background-dark font-display antialiased">
             <div className="w-full py-16 sm:py-24">
-                <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center">
                         <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
                             My Work & Portfolio

@@ -13,14 +13,12 @@ import Footer from './components/Footer';
 function App() {
   return (
     <div className="font-display bg-background-light dark:bg-background-dark text-gray-700 dark:text-gray-300">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <Header />
-        <main className="mt-10 lg:mt-20">
-          <Hero />
-          <PersonalDetails />
-          <Services />
-        </main>
-      </div>
+      <Header />
+      <main className="mt-10 lg:mt-20">
+        <Hero />
+        <PersonalDetails />
+        <Services />
+      </main>
       <Experience />
       <Stats />
       <Skills />

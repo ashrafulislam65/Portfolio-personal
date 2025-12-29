@@ -1,28 +1,119 @@
 
+import { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { gsap } from 'gsap';
+
 export default function Hero() {
+    const badgeRef = useRef(null);
+    const circleLeftRef = useRef(null);
+    const circleRightRef = useRef(null);
+
+    useEffect(() => {
+        // GSAP animations for decorative circles
+        gsap.to(circleLeftRef.current, {
+            scale: 1.2,
+            rotation: 360,
+            duration: 20,
+            repeat: -1,
+            ease: "linear"
+        });
+
+        gsap.to(circleRightRef.current, {
+            scale: 1.1,
+            rotation: -360,
+            duration: 25,
+            repeat: -1,
+            ease: "linear"
+        });
+
+        // GSAP animation for badge pulse
+        gsap.to(badgeRef.current, {
+            scale: 1.05,
+            duration: 1,
+            repeat: -1,
+            yoyo: true,
+            ease: "power1.inOut"
+        });
+    }, []);
+
     return (
-        <div className="grid lg:grid-cols-2 gap-8 items-center">
-            <div className="relative">
-                <div className="absolute -top-16 -left-16 w-48 h-48 bg-blue-50 dark:bg-gray-800 rounded-full opacity-50 hidden lg:block"></div>
-                <div className="relative z-10">
-                    <span className="inline-flex items-center bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full mb-4">
-                        Hot
-                        <span className="ml-2">Looking for a Designer!</span>
-                    </span>
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight">Here I'am Queue Downey</h1>
-                    <p className="mt-4 text-base text-gray-600 dark:text-gray-400">Obviously I'm a Web Designer. Web Developer with over 3 years of experience. Experienced with all stages of the development.</p>
-                    <div className="mt-8 flex flex-wrap gap-4">
-                        <button className="bg-primary text-white font-medium px-6 py-3 rounded-lg shadow-md hover:bg-blue-600 transition-colors">Hire Me</button>
-                        <button className="bg-background-light dark:bg-background-dark text-primary font-medium px-6 py-3 rounded-lg border border-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors flex items-center">
-                            Download CV
-                            <span className="material-icons-outlined text-xl ml-2">download</span>
-                        </button>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+                <div className="relative">
+                    <div
+                        ref={circleLeftRef}
+                        className="absolute -top-16 -left-16 w-48 h-48 bg-blue-50 dark:bg-gray-800 rounded-full opacity-50 hidden lg:block"
+                    ></div>
+                    <div className="relative z-10">
+                        <motion.span
+                            ref={badgeRef}
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }}
+                            className="inline-flex items-center bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full mb-4"
+                        >
+                            Hot
+                            <span className="ml-2">Available for Hire!</span>
+                        </motion.span>
+
+                        <motion.h1
+                            initial={{ opacity: 0, x: -50 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.8, delay: 0.2 }}
+                            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight"
+                        >
+                            I'm MD. Ashraful Islam
+                        </motion.h1>
+
+                        <motion.p
+                            initial={{ opacity: 0, x: -50 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.8, delay: 0.4 }}
+                            className="mt-4 text-base text-gray-600 dark:text-gray-400"
+                        >
+                            Fullstack Developer specializing in MERN Stack (MongoDB, Express, React, Node.js). Passionate about building scalable web applications.
+                        </motion.p>
+
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.8, delay: 0.6 }}
+                            className="mt-8 flex flex-wrap gap-4"
+                        >
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="bg-primary text-white font-medium px-6 py-3 rounded-lg shadow-md hover:bg-blue-600 transition-colors"
+                            >
+                                Hire Me
+                            </motion.button>
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="bg-background-light dark:bg-background-dark text-primary font-medium px-6 py-3 rounded-lg border border-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors flex items-center"
+                            >
+                                Download CV
+                                <span className="material-icons-outlined text-xl ml-2">download</span>
+                            </motion.button>
+                        </motion.div>
                     </div>
                 </div>
-            </div>
-            <div className="relative flex justify-center lg:justify-end">
-                <div className="absolute -bottom-12 right-0 w-64 h-64 bg-blue-50 dark:bg-gray-800 rounded-full opacity-50 hidden lg:block"></div>
-                <img alt="Portrait of a smiling woman pointing upwards" className="relative z-10 max-w-sm w-full lg:max-w-md rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgFs9lMSyqMQJMJKZt-ik8HBrIflkOPsG6MbJDhe1knwdCaTPwpSOHPCIEWwvBBKn6Aj1RJDxFhrUlTGlHbVq3qE8IsRqfwiONiEHg534IVpFx79V4g0KH7I0pYn5xltj_bcoo2tyo6qCRh2FglN0BtjGhXQcB36_UveJOROcfxe_prKAzyrGDiHoa6pLabpRKvdVxADHAw2hy_TY3gbDazK-nGrQfdiJ6R1_dEYjN-guY1GIjIFN7jRVk1AmLvy-KpigcVCFpHU2Y" />
+
+                <div className="relative flex justify-center lg:justify-end">
+                    <div
+                        ref={circleRightRef}
+                        className="absolute -bottom-12 right-0 w-64 h-64 bg-blue-50 dark:bg-gray-800 rounded-full opacity-50 hidden lg:block"
+                    ></div>
+                    <motion.img
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 1, delay: 0.3 }}
+                        whileHover={{ scale: 1.02 }}
+                        alt="Portrait of a smiling woman pointing upwards"
+                        className="relative z-10 max-w-sm w-full lg:max-w-md rounded-lg"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgFs9lMSyqMQJMJKZt-ik8HBrIflkOPsG6MbJDhe1knwdCaTPwpSOHPCIEWwvBBKn6Aj1RJDxFhrUlTGlHbVq3qE8IsRqfwiONiEHg534IVpFx79V4g0KH7I0pYn5xltj_bcoo2tyo6qCRh2FglN0BtjGhXQcB36_UveJOROcfxe_prKAzyrGDiHoa6pLabpRKvdVxADHAw2hy_TY3gbDazK-nGrQfdiJ6R1_dEYjN-guY1GIjIFN7jRVk1AmLvy-KpigcVCFpHU2Y"
+                    />
+                </div>
             </div>
         </div>
     );
