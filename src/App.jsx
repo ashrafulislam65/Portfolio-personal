@@ -15,15 +15,25 @@ function App() {
     <div className="font-display bg-background-light dark:bg-background-dark text-gray-700 dark:text-gray-300">
       <Header />
       <main className="mt-10 lg:mt-20">
-        <Hero />
+        <section id="home">
+          <Hero />
+        </section>
         <PersonalDetails />
-        <Services />
+        <section id="services">
+          <Services />
+        </section>
       </main>
-      <Experience />
-      <Stats />
-      <Skills />
-      <Portfolio />
-      <Contact />
+      <section id="resume">
+        <Experience />
+        <Stats />
+        <Skills />
+      </section>
+      <section id="projects">
+        <Portfolio />
+      </section>
+      <section id="contact">
+        <Contact />
+      </section>
       <Footer />
     </div>
   );

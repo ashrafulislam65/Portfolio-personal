@@ -1,5 +1,5 @@
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 
@@ -7,6 +7,7 @@ export default function Hero() {
     const badgeRef = useRef(null);
     const circleLeftRef = useRef(null);
     const circleRightRef = useRef(null);
+    const [showResumeMenu, setShowResumeMenu] = useState(false);
 
     useEffect(() => {
         // GSAP animations for decorative circles
@@ -84,17 +85,52 @@ export default function Hero() {
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
                                 className="bg-primary text-white font-medium px-6 py-3 rounded-lg shadow-md hover:bg-blue-600 transition-colors"
+                                onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
                             >
                                 Hire Me
                             </motion.button>
-                            <motion.button
-                                whileHover={{ scale: 1.05 }}
-                                whileTap={{ scale: 0.95 }}
-                                className="bg-background-light dark:bg-background-dark text-primary font-medium px-6 py-3 rounded-lg border border-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors flex items-center"
-                            >
-                                Download CV
-                                <span className="material-icons-outlined text-xl ml-2">download</span>
-                            </motion.button>
+                            <div className="relative inline-block text-left">
+                                <motion.button
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="bg-background-light dark:bg-background-dark text-primary font-medium px-6 py-3 rounded-lg border border-primary hover:bg-primary/5 dark:hover:bg-primary/10 transition-colors flex items-center"
+                                    onClick={() => setShowResumeMenu(!showResumeMenu)}
+                                >
+                                    Download CV
+                                    <span className="material-icons-outlined text-xl ml-2">{showResumeMenu ? 'expand_less' : 'expand_more'}</span>
+                                </motion.button>
+
+                                {showResumeMenu && (
+                                    <div className="absolute left-0 mt-2 w-56 rounded-md shadow-lg bg-white dark:bg-slate-800 ring-1 ring-black ring-opacity-5 focus:outline-none z-50">
+                                        <div className="py-1" role="menu" aria-orientation="vertical" aria-labelledby="options-menu">
+                                            <a
+                                                href="/resume-frontend.pdf"
+                                                download="MD_Ashraful_Islam_Frontend_Resume.pdf"
+                                                className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-primary"
+                                                role="menuitem"
+                                            >
+                                                Frontend Developer
+                                            </a>
+                                            <a
+                                                href="/resume-backend.pdf"
+                                                download="MD_Ashraful_Islam_Backend_Resume.pdf"
+                                                className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-primary"
+                                                role="menuitem"
+                                            >
+                                                Backend Developer
+                                            </a>
+                                            <a
+                                                href="/resume-fullstack.pdf"
+                                                download="MD_Ashraful_Islam_Fullstack_Resume.pdf"
+                                                className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-slate-700 hover:text-primary"
+                                                role="menuitem"
+                                            >
+                                                Fullstack Developer
+                                            </a>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
                         </motion.div>
                     </div>
                 </div>
@@ -110,8 +146,8 @@ export default function Hero() {
                         transition={{ duration: 1, delay: 0.3 }}
                         whileHover={{ scale: 1.02 }}
                         alt="Portrait of a smiling woman pointing upwards"
-                        className="relative z-10 max-w-sm w-full lg:max-w-md rounded-lg"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgFs9lMSyqMQJMJKZt-ik8HBrIflkOPsG6MbJDhe1knwdCaTPwpSOHPCIEWwvBBKn6Aj1RJDxFhrUlTGlHbVq3qE8IsRqfwiONiEHg534IVpFx79V4g0KH7I0pYn5xltj_bcoo2tyo6qCRh2FglN0BtjGhXQcB36_UveJOROcfxe_prKAzyrGDiHoa6pLabpRKvdVxADHAw2hy_TY3gbDazK-nGrQfdiJ6R1_dEYjN-guY1GIjIFN7jRVk1AmLvy-KpigcVCFpHU2Y"
+                        className="relative z-10 max-w-sm w-full lg:max-w-md rounded-2xl shadow-2xl border-4 border-white dark:border-gray-800 object-cover"
+                        src="/profile.jpeg"
                     />
                 </div>
             </div>
